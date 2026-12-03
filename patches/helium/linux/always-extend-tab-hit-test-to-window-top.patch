@@ -1,0 +1,22 @@
+--- a/chrome/browser/ui/views/tabs/common/horizontal_tab_style_views.cc
++++ b/chrome/browser/ui/views/tabs/common/horizontal_tab_style_views.cc
+@@ -147,14 +147,11 @@
+     float right = aligned_bounds.right() - extension_corner_radius;
+     const int bottom = top + tab_height;
+ 
+-    BrowserFrameView* const browser_frame_view =
+-        delegate_->GetBrowserFrameView();
+-    const bool is_frame_condensed =
+-        browser_frame_view ? browser_frame_view->IsFrameCondensed() : false;
+-    // For maximized and full screen windows, extend the tab hit test to the top
+-    // of the tab, encompassing the top padding. This makes it easy to click on
+-    // tabs by moving the mouse to the top of the screen.
+-    if (path_type == TabStyle::PathType::kHitTest && is_frame_condensed) {
++    // Always extend the tab hit test to the top of the tab, encompassing the
++    // top padding. This makes it easy to click on tabs by moving the mouse to
++    // the top of the window (Fitts' law) for windowed windows too, not just
++    // maximized and full screen ones.
++    if (path_type == TabStyle::PathType::kHitTest) {
+       top -= GetLayoutConstant(LayoutConstant::kTabStripPadding) * scale;
+       // Don't round the top corners to avoid creating dead space between tabs.
+       top_left_corner_radius = 0;
